@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style> 
+        #main{
+            width: 250px;
+            padding: 5px;
+            background-color: darkgreen;
+            
+        }
+    </style>
+</head>
+<body>
+    <h1> Ma liste de courses </h1>
+    <div id="main">
+      produit <br> 
+      <input type="text" id="pr" placeholder="produit"><br>
+      Quantite <br> 
+       <input type="text" id="qte" placeholder="Quantite"><br>
+       <br> 
+       <input type="button"  value="Ajouter" onclick="ajouter()"> 
+       <input type="button" value="Modifier" onclick="Modifier()">
+       <input type="button" value="Supprimer" onclick = "Supprimer()">
+
+
+    </div>
+
+   <script> 
+    function ajouter(){
+        var prod = document.getElementById("pr");
+        var qte = document.getElementById("qte");
+        localStorage.setItem(prod.value, qte.value);
+        prod.value= "";
+        qte.value= "";
+
+    }
+
+    function Modifier(){
+        var prod = document.getElementById("pr");
+        var v = localStorage.getItem(prod.value);
+        var qte = document.getElementById("qte");
+        qte.value =v;
+    }
+
+    function Supprimer(){
+        var prod = document.getElementById("pr");
+        var qte = document.getElementById("qte");
+        localStorage.removeItem(prod.value);
+        prod.value="";
+        qte.value = "";
+    }
+   </script>
+</body>
+</html>

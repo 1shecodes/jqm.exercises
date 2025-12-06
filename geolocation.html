@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #main{
+            background-color: rgb(159, 236, 204);
+            width: 180px;
+            padding : 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+   longitude: <br>
+   <input type="text" id="lon"><br> 
+
+   latitude<br> 
+   <input type="text" id="lat"><br> 
+
+   <input type="button" value="Get My Location" onclick="getLocation()"> 
+   </div>
+
+   <script>
+    function getLocation(){
+        var OPT={ //option
+          timeout:5000, //ade bde waet la jib lon w lat aw byaatini error 
+          enableHighAccuracy : true, //yaene lezm koun da2i2 enta w aam tjib location//
+          maximumAge : 60000 //redele nafs l valeur law ma aam ethrak baed 60 valeurs yaene 60 sec , ade waet bikhabiha bas yjble l valeur //
+        };
+
+        if(navigator.geoLocation)
+        navigator.geolocation.getCurrentPosition(success,erreur,OPT);
+    else
+    alert("this browser doesn't support the geolocation");
+    }
+    
+    function success(position){
+     var lon=position.coords.longitude;
+     var lat=position.coords.latitude;
+
+     document.getElementById("lon").value=lon;
+     document.getElementById("lat").value=lat;
+
+     //OR
+     //var inputLon=document.getElementById("lon");
+     //var inputLat=document.getElementById("lat")
+     //var lat = document.querySelector("#lat"); //nfs l shi 
+     //inputLon.value=lon;
+     //inputLat.value=lat;
+
+    }
+    function erreur(err){
+    switch (err.code){
+    case err.UNKNOWN_ERROR:
+        alert("khata2 ghayr maaruf");
+        break;
+    case err.position_UNAVAILABLE:
+        alert("manne ader jib location");
+        break;
+    case err.PERMESSION_DENIED:
+        alert("mafi salehiye");
+        break;
+    default: 
+    alert("default");
+    }   
+} 
+
+     
+   </script>
+</body>
+</html>
